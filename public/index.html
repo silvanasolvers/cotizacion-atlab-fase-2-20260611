@@ -199,6 +199,9 @@
       margin: 0 auto;
       display: grid;
       grid-template-columns: minmax(0, 1.02fr) minmax(300px, 0.74fr);
+      grid-template-areas:
+        "copy panel"
+        "metrics panel";
       gap: 44px;
       align-items: end;
       padding-top: 96px;
@@ -206,6 +209,10 @@
       opacity: var(--hero-content-opacity, 1);
       transform: translateY(var(--hero-content-shift, 0));
       transition: opacity 90ms linear, transform 90ms linear;
+    }
+
+    .hero-main {
+      grid-area: copy;
     }
 
     .eyebrow {
@@ -244,6 +251,7 @@
     }
 
     .hero-metrics {
+      grid-area: metrics;
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 12px;
@@ -274,6 +282,7 @@
     }
 
     .command-panel {
+      grid-area: panel;
       border: 1px solid rgba(255, 255, 255, 0.2);
       border-radius: 8px;
       background: rgba(10, 12, 13, 0.74);
@@ -708,6 +717,10 @@
       }
 
       .hero-inner {
+        grid-template-areas:
+          "copy"
+          "panel"
+          "metrics";
         align-items: center;
         gap: 28px;
         padding-top: 86px;
@@ -766,6 +779,24 @@
         min-height: 1280px;
       }
 
+      .hero-sticky {
+        min-height: 100dvh;
+      }
+
+      .hero-inner {
+        width: min(100% - 32px, 560px);
+        gap: 14px;
+        align-content: start;
+        align-items: stretch;
+        padding-top: max(104px, calc(env(safe-area-inset-top) + 86px));
+        padding-bottom: max(88px, calc(env(safe-area-inset-bottom) + 78px));
+      }
+
+      .eyebrow {
+        margin-bottom: 10px;
+        font-size: 11px;
+      }
+
       h1 {
         font-size: 36px;
       }
@@ -774,16 +805,75 @@
         font-size: 28px;
       }
 
-      .section {
-        padding: 70px 0;
+      .hero-copy {
+        margin-top: 12px;
+        font-size: 15px;
+        line-height: 1.42;
+      }
+
+      .hero-metrics {
+        gap: 8px;
+        margin-top: 0;
       }
 
       .metric {
         min-height: auto;
+        padding: 10px 12px;
+      }
+
+      .metric span {
+        margin-bottom: 4px;
+      }
+
+      .metric strong {
+        font-size: 22px;
+      }
+
+      .panel-head {
+        padding: 12px 14px;
+      }
+
+      .panel-body {
+        padding: 14px;
+      }
+
+      .section {
+        padding: 70px 0;
       }
 
       .phase-title {
-        font-size: 21px;
+        min-height: auto;
+        font-size: 20px;
+        margin-bottom: 10px;
+      }
+
+      .phase-copy {
+        min-height: auto;
+        font-size: 14px;
+      }
+
+      .progress-rail {
+        margin: 14px 0;
+      }
+
+      .signal-list {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 7px;
+      }
+
+      .signal {
+        min-height: 58px;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        gap: 2px;
+        padding: 9px 10px;
+      }
+
+      .signal span,
+      .signal b {
+        font-size: 11px;
+        line-height: 1.1;
       }
 
       .price {
@@ -858,24 +948,10 @@
         <div class="hero-sticky">
           <canvas id="heroCanvas" width="1120" height="630"></canvas>
           <div class="hero-inner">
-            <div>
+            <div class="hero-main">
               <p class="eyebrow">Segunda fase de desarrollo</p>
               <h1>ATLAB como centro de control comercial</h1>
               <p class="hero-copy">La primera fase puso a Lya a conversar y resolver. La segunda fase conecta ventas, reportes, pauta, audiencias y WhatsApp para que ATLAB no solo responda: mida, active y optimice.</p>
-              <div class="hero-metrics" aria-label="Resumen de inversión">
-                <div class="metric">
-                  <span>Desarrollo fase 2</span>
-                  <strong>$3.500.000 COP</strong>
-                </div>
-                <div class="metric">
-                  <span>Gestión mensual</span>
-                  <strong>$500.000 COP</strong>
-                </div>
-                <div class="metric">
-                  <span>Objetivo</span>
-                  <strong>operación conectada</strong>
-                </div>
-              </div>
             </div>
 
             <aside class="command-panel" aria-label="Panel dinámico">
@@ -894,6 +970,21 @@
                 </div>
               </div>
             </aside>
+
+            <div class="hero-metrics" aria-label="Resumen de inversión">
+              <div class="metric">
+                <span>Desarrollo fase 2</span>
+                <strong>$3.500.000 COP</strong>
+              </div>
+              <div class="metric">
+                <span>Gestión mensual</span>
+                <strong>$500.000 COP</strong>
+              </div>
+              <div class="metric">
+                <span>Objetivo</span>
+                <strong>operación conectada</strong>
+              </div>
+            </div>
           </div>
           <div class="impact" aria-hidden="true">
             <div class="impact-line"></div>
