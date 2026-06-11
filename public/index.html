@@ -1,0 +1,1206 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ATLAB fase 2 | Propuesta SolversAI</title>
+  <meta name="description" content="Propuesta interactiva para la segunda fase de desarrollo ATLAB con reportes, Meta Ads, Google Sheets, WhatsApp, TikTok y automatización comercial.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --black: #050505;
+      --ink: #0b0c0d;
+      --panel: #111315;
+      --panel-2: #171a1d;
+      --line: rgba(255, 255, 255, 0.12);
+      --line-strong: rgba(255, 255, 255, 0.24);
+      --white: #f6f6f1;
+      --muted: #a9ada8;
+      --green: #00e5a0;
+      --green-dark: #02a876;
+      --blue: #62a8ff;
+      --red: #ff3f5f;
+      --amber: #ffcf5c;
+      --shadow: 0 26px 70px rgba(0, 0, 0, 0.38);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--black);
+      color: var(--white);
+      font-family: "Inter", system-ui, sans-serif;
+      line-height: 1.5;
+      overflow-x: clip;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background:
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        #050505;
+      background-size: 52px 52px;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .site-shell {
+      min-height: 100vh;
+    }
+
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 18px 28px;
+      background: linear-gradient(180deg, rgba(5, 5, 5, 0.86), rgba(5, 5, 5, 0));
+      pointer-events: none;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      pointer-events: auto;
+    }
+
+    .brand img {
+      width: 54px;
+      height: 54px;
+      object-fit: cover;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #000;
+    }
+
+    .brand strong {
+      display: block;
+      font-family: "Archivo Black", Impact, sans-serif;
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .brand span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      pointer-events: auto;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      padding: 0 16px;
+      border: 1px solid var(--line-strong);
+      border-radius: 8px;
+      background: rgba(10, 11, 12, 0.72);
+      color: var(--white);
+      font-weight: 800;
+      font-size: 14px;
+      backdrop-filter: blur(18px);
+      transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
+    }
+
+    .button:hover {
+      transform: translateY(-1px);
+      border-color: rgba(0, 229, 160, 0.72);
+      background: rgba(0, 229, 160, 0.14);
+    }
+
+    .button.primary {
+      color: #06100b;
+      border-color: var(--green);
+      background: var(--green);
+    }
+
+    .hero-scroll {
+      position: relative;
+      height: 238vh;
+      min-height: 1450px;
+      background: #000;
+    }
+
+    .hero-sticky {
+      position: sticky;
+      top: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      isolation: isolate;
+    }
+
+    #heroCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -3;
+      background: #050505;
+      transform: scale(var(--hero-scale, 1));
+      transition: transform 80ms linear;
+    }
+
+    .hero-sticky::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      background:
+        linear-gradient(90deg, rgba(0, 0, 0, 0.88) 0%, rgba(0, 0, 0, 0.36) 44%, rgba(0, 0, 0, 0.78) 100%),
+        linear-gradient(0deg, rgba(5, 5, 5, 0.78), rgba(5, 5, 5, 0.06) 44%, rgba(5, 5, 5, 0.72));
+    }
+
+    .hero-sticky::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      opacity: 0.34;
+      background:
+        linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+      background-size: 84px 84px;
+      mask-image: linear-gradient(180deg, transparent, black 18%, black 78%, transparent);
+    }
+
+    .hero-inner {
+      width: min(1180px, calc(100% - 42px));
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(300px, 0.74fr);
+      gap: 44px;
+      align-items: end;
+      padding-top: 96px;
+      padding-bottom: 56px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 18px;
+      color: var(--green);
+      font-weight: 900;
+      font-size: 13px;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 36px;
+      height: 2px;
+      background: var(--green);
+      box-shadow: 0 0 18px rgba(0, 229, 160, 0.72);
+    }
+
+    h1 {
+      margin: 0;
+      font-family: "Archivo Black", Impact, sans-serif;
+      font-size: 72px;
+      line-height: 0.94;
+      text-transform: uppercase;
+      max-width: 820px;
+    }
+
+    .hero-copy {
+      max-width: 760px;
+      margin-top: 22px;
+      color: #d7dbd4;
+      font-size: 19px;
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 28px;
+      max-width: 760px;
+    }
+
+    .metric {
+      min-height: 98px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(11, 12, 13, 0.68);
+      padding: 14px;
+      backdrop-filter: blur(16px);
+    }
+
+    .metric span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 8px;
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 21px;
+      line-height: 1.05;
+    }
+
+    .command-panel {
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 8px;
+      background: rgba(10, 12, 13, 0.74);
+      backdrop-filter: blur(22px);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      transform: translateY(var(--panel-shift, 0));
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .panel-head span {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .status {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--green);
+      box-shadow: 0 0 0 6px rgba(0, 229, 160, 0.12);
+    }
+
+    .panel-body {
+      padding: 16px;
+    }
+
+    .phase-title {
+      min-height: 70px;
+      font-size: 25px;
+      line-height: 1.08;
+      font-weight: 900;
+      margin: 0 0 16px;
+    }
+
+    .phase-copy {
+      min-height: 74px;
+      margin: 0;
+      color: #c7cbc5;
+      font-size: 15px;
+    }
+
+    .progress-rail {
+      height: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      overflow: hidden;
+      margin: 20px 0;
+    }
+
+    .progress-bar {
+      width: var(--scroll-progress, 0%);
+      height: 100%;
+      background: linear-gradient(90deg, var(--green), var(--blue), var(--red));
+    }
+
+    .signal-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .signal {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.04);
+      font-size: 13px;
+      color: #dfe2dc;
+    }
+
+    .signal b {
+      color: var(--green);
+      font-size: 12px;
+    }
+
+    .impact {
+      position: absolute;
+      left: 50%;
+      bottom: 9vh;
+      width: min(760px, calc(100% - 40px));
+      transform: translateX(-50%) scale(var(--impact-scale, 0.88));
+      opacity: var(--impact-opacity, 0);
+      z-index: 5;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .impact-line {
+      height: 2px;
+      margin: 0 auto 12px;
+      background: linear-gradient(90deg, transparent, var(--green), var(--blue), transparent);
+      box-shadow: 0 0 24px rgba(0, 229, 160, 0.72);
+    }
+
+    .impact strong {
+      display: block;
+      font-family: "Archivo Black", Impact, sans-serif;
+      font-size: 30px;
+      text-transform: uppercase;
+    }
+
+    .impact span {
+      color: #d6dad4;
+      font-size: 14px;
+    }
+
+    .section {
+      padding: 96px 0;
+    }
+
+    .section.tight {
+      padding-top: 54px;
+    }
+
+    .wrap {
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .section-kicker {
+      margin: 0 0 10px;
+      color: var(--green);
+      font-size: 13px;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      margin: 0;
+      font-family: "Archivo Black", Impact, sans-serif;
+      font-size: 46px;
+      line-height: 1;
+      text-transform: uppercase;
+      max-width: 900px;
+    }
+
+    .lead {
+      max-width: 760px;
+      margin: 18px 0 0;
+      color: #cbd0c8;
+      font-size: 18px;
+    }
+
+    .scope-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 34px;
+    }
+
+    .scope-card {
+      min-height: 220px;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.03));
+      position: relative;
+      overflow: hidden;
+    }
+
+    .scope-card::before {
+      content: attr(data-index);
+      position: absolute;
+      right: 14px;
+      top: 10px;
+      color: rgba(255, 255, 255, 0.08);
+      font-family: "Archivo Black", Impact, sans-serif;
+      font-size: 76px;
+      line-height: 1;
+    }
+
+    .scope-card h3,
+    .stage-card h3 {
+      margin: 0 0 10px;
+      font-size: 20px;
+      line-height: 1.1;
+    }
+
+    .scope-card p,
+    .stage-card p {
+      margin: 0;
+      color: #b9beb6;
+      font-size: 15px;
+    }
+
+    .accent-green {
+      border-top: 3px solid var(--green);
+    }
+
+    .accent-blue {
+      border-top: 3px solid var(--blue);
+    }
+
+    .accent-red {
+      border-top: 3px solid var(--red);
+    }
+
+    .accent-amber {
+      border-top: 3px solid var(--amber);
+    }
+
+    .system-section {
+      background: #f2f2ec;
+      color: #0b0c0d;
+      position: relative;
+      overflow: clip;
+    }
+
+    .system-section::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(rgba(0, 0, 0, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 0, 0, 0.045) 1px, transparent 1px);
+      background-size: 44px 44px;
+      pointer-events: none;
+    }
+
+    .system-layout {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 0.72fr 1fr;
+      gap: 28px;
+      align-items: start;
+      margin-top: 34px;
+    }
+
+    .sticky-note {
+      position: sticky;
+      top: 110px;
+      padding: 28px;
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      border-radius: 8px;
+      background: #ffffff;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.09);
+    }
+
+    .sticky-note strong {
+      display: block;
+      font-family: "Archivo Black", Impact, sans-serif;
+      font-size: 34px;
+      line-height: 0.98;
+      text-transform: uppercase;
+    }
+
+    .sticky-note p {
+      margin: 16px 0 0;
+      color: #3b403b;
+    }
+
+    .stage-stack {
+      display: grid;
+      gap: 14px;
+    }
+
+    .stage-card {
+      min-height: 154px;
+      padding: 24px;
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.86);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.07);
+      transform: translateX(0);
+      transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+    }
+
+    .stage-card.is-active {
+      transform: translateX(-12px);
+      border-color: rgba(0, 168, 118, 0.58);
+      box-shadow: 0 22px 52px rgba(0, 0, 0, 0.13);
+    }
+
+    .stage-card h3 {
+      color: #080909;
+    }
+
+    .stage-card p {
+      color: #495049;
+    }
+
+    .pricing-band {
+      background: linear-gradient(180deg, #060606, #101214);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .pricing-layout {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 18px;
+      align-items: stretch;
+      margin-top: 34px;
+    }
+
+    .price-box {
+      padding: 28px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .price-box.main {
+      background: linear-gradient(135deg, rgba(0, 229, 160, 0.16), rgba(255, 255, 255, 0.05));
+      border-color: rgba(0, 229, 160, 0.42);
+    }
+
+    .price-label {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .price {
+      display: block;
+      margin-top: 8px;
+      font-family: "Archivo Black", Impact, sans-serif;
+      font-size: 44px;
+      line-height: 1;
+    }
+
+    .price-box p {
+      margin: 16px 0 0;
+      color: #cbd0c8;
+    }
+
+    .included {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .included span {
+      display: block;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      color: #dfe2dc;
+      background: rgba(255, 255, 255, 0.04);
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 34px;
+    }
+
+    .time-card {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      padding: 18px;
+    }
+
+    .time-card span {
+      color: var(--green);
+      font-weight: 900;
+      font-size: 13px;
+    }
+
+    .time-card h3 {
+      margin: 10px 0 8px;
+      font-size: 18px;
+    }
+
+    .time-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .closing {
+      min-height: 72vh;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      background:
+        linear-gradient(90deg, rgba(0, 229, 160, 0.14), transparent 22%, transparent 78%, rgba(98, 168, 255, 0.16)),
+        #050505;
+    }
+
+    .closing h2 {
+      margin: 0 auto;
+    }
+
+    .closing p {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .footer {
+      padding: 24px 0 40px;
+      color: var(--muted);
+      font-size: 13px;
+      border-top: 1px solid var(--line);
+    }
+
+    @media (max-width: 980px) {
+      .topbar {
+        padding: 14px 16px;
+      }
+
+      .top-actions {
+        display: none;
+      }
+
+      .hero-inner,
+      .system-layout,
+      .pricing-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-inner {
+        align-items: center;
+        gap: 28px;
+        padding-top: 86px;
+      }
+
+      h1 {
+        font-size: 48px;
+      }
+
+      h2 {
+        font-size: 34px;
+      }
+
+      .hero-copy,
+      .lead {
+        font-size: 16px;
+      }
+
+      .hero-metrics,
+      .scope-grid,
+      .timeline,
+      .included {
+        grid-template-columns: 1fr;
+      }
+
+      .command-panel {
+        width: 100%;
+      }
+
+      .sticky-note {
+        position: relative;
+        top: auto;
+      }
+
+      .stage-card.is-active {
+        transform: translateX(0);
+      }
+    }
+
+    @media (max-width: 560px) {
+      .brand img {
+        width: 44px;
+        height: 44px;
+      }
+
+      .brand strong {
+        font-size: 16px;
+      }
+
+      .brand span {
+        display: none;
+      }
+
+      .hero-scroll {
+        height: 220vh;
+        min-height: 1280px;
+      }
+
+      h1 {
+        font-size: 36px;
+      }
+
+      h2 {
+        font-size: 28px;
+      }
+
+      .section {
+        padding: 70px 0;
+      }
+
+      .metric {
+        min-height: auto;
+      }
+
+      .phase-title {
+        font-size: 21px;
+      }
+
+      .price {
+        font-size: 34px;
+      }
+
+      .impact strong {
+        font-size: 24px;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        color: #000;
+      }
+
+      .topbar,
+      .impact,
+      #heroCanvas,
+      .hero-sticky::before,
+      .hero-sticky::after {
+        display: none;
+      }
+
+      .hero-scroll,
+      .hero-sticky {
+        height: auto;
+        min-height: auto;
+      }
+
+      .hero-inner,
+      .scope-grid,
+      .pricing-layout,
+      .timeline,
+      .system-layout {
+        display: block;
+      }
+
+      .command-panel,
+      .scope-card,
+      .price-box,
+      .time-card,
+      .stage-card,
+      .sticky-note {
+        break-inside: avoid;
+        margin: 12px 0;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="site-shell">
+    <header class="topbar">
+      <a class="brand" href="#inicio" aria-label="Inicio">
+        <img src="/assets/atlab-logo.jpg" alt="ATLAB">
+        <span>
+          <strong>ATLAB</strong>
+          <span>Fase 2 por SolversAI</span>
+        </span>
+      </a>
+      <nav class="top-actions" aria-label="Secciones">
+        <a class="button" href="#alcance">Alcance</a>
+        <a class="button" href="#inversion">Inversión</a>
+        <a class="button primary" href="/propuesta-atlab-fase-2.pdf">PDF</a>
+      </nav>
+    </header>
+
+    <main id="inicio">
+      <section class="hero-scroll" id="hero" data-frame-count="80" aria-label="Banner interactivo de propuesta">
+        <div class="hero-sticky">
+          <canvas id="heroCanvas" width="1120" height="630"></canvas>
+          <div class="hero-inner">
+            <div>
+              <p class="eyebrow">Segunda fase de desarrollo</p>
+              <h1>ATLAB como centro de control comercial</h1>
+              <p class="hero-copy">La primera fase puso a Lya a conversar y resolver. La segunda fase conecta ventas, reportes, pauta, audiencias y WhatsApp para que ATLAB no solo responda: mida, active y optimice.</p>
+              <div class="hero-metrics" aria-label="Resumen de inversión">
+                <div class="metric">
+                  <span>Desarrollo fase 2</span>
+                  <strong>$3.500.000 COP</strong>
+                </div>
+                <div class="metric">
+                  <span>Gestión mensual</span>
+                  <strong>$500.000 COP</strong>
+                </div>
+                <div class="metric">
+                  <span>Objetivo</span>
+                  <strong>operación conectada</strong>
+                </div>
+              </div>
+            </div>
+
+            <aside class="command-panel" aria-label="Panel dinámico">
+              <div class="panel-head">
+                <span>ATLAB growth OS</span>
+                <i class="status" aria-hidden="true"></i>
+              </div>
+              <div class="panel-body">
+                <h2 class="phase-title" id="phaseTitle">Cada mensaje empieza a alimentar decisiones.</h2>
+                <p class="phase-copy" id="phaseCopy">Reportes comerciales, ventas, clientes y conversaciones dejando de vivir dispersos para convertirse en señales accionables.</p>
+                <div class="progress-rail" aria-hidden="true"><div class="progress-bar"></div></div>
+                <div class="signal-list">
+                  <div class="signal"><span>Ventas y clientes</span><b id="signalA">capturando</b></div>
+                  <div class="signal"><span>Meta Ads</span><b id="signalB">conectando</b></div>
+                  <div class="signal"><span>WhatsApp masivo</span><b id="signalC">segmentando</b></div>
+                </div>
+              </div>
+            </aside>
+          </div>
+          <div class="impact" aria-hidden="true">
+            <div class="impact-line"></div>
+            <strong>Del chat al sistema</strong>
+            <span>El banner aterriza en la fase donde ATLAB puede medir, mover pauta y activar audiencias.</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section tight" id="alcance">
+        <div class="wrap">
+          <p class="section-kicker">Qué se construye</p>
+          <h2>Una capa operativa sobre Lya, pauta y datos</h2>
+          <p class="lead">La fase 2 convierte el asistente en una herramienta de gestión: pregunta, registra, reporta, cruza información y permite accionar campañas sin depender de procesos manuales sueltos.</p>
+
+          <div class="scope-grid">
+            <article class="scope-card accent-green" data-index="01">
+              <h3>Reportes ejecutivos</h3>
+              <p>Resumen claro de leads, conversaciones, ventas reportadas, clientes, fuentes y comportamiento por periodo para tomar decisiones rápidas.</p>
+            </article>
+            <article class="scope-card accent-blue" data-index="02">
+              <h3>Conexión a Meta Ads</h3>
+              <p>Lectura de campañas, inversión, resultados, audiencias y señales de rendimiento para entender qué pauta realmente mueve prospectos.</p>
+            </article>
+            <article class="scope-card accent-amber" data-index="03">
+              <h3>Google Sheets</h3>
+              <p>Hojas conectadas para alimentar reportes, registrar información comercial, ordenar prospectos y servir como fuente operativa editable.</p>
+            </article>
+            <article class="scope-card accent-red" data-index="04">
+              <h3>Preguntas de ventas y clientes</h3>
+              <p>Lya podrá consultar información estructurada, responder sobre ventas/clientes y generar reportes bajo criterios definidos por ATLAB.</p>
+            </article>
+            <article class="scope-card accent-green" data-index="05">
+              <h3>WhatsApp masivo segmentado</h3>
+              <p>Mensajes por segmentos, campañas de reactivación y comunicaciones a bases autorizadas, respetando ventanas, permisos y buenas prácticas.</p>
+            </article>
+            <article class="scope-card accent-blue" data-index="06">
+              <h3>Redes sociales y TikTok</h3>
+              <p>Reportes de redes sociales e integración con TikTok para lectura de métricas disponibles, campañas y señales de contenido o pauta.</p>
+            </article>
+            <article class="scope-card accent-red" data-index="07">
+              <h3>Gestión de Meta Ads</h3>
+              <p>Montar, quitar, crear, pausar y modificar campañas, conjuntos, anuncios o audiencias según permisos y reglas aprobadas por ATLAB.</p>
+            </article>
+            <article class="scope-card accent-amber" data-index="08">
+              <h3>Audiencias vivas</h3>
+              <p>Creación y ajuste de audiencias con base en leads, comportamiento, clientes y objetivos comerciales definidos para la operación.</p>
+            </article>
+            <article class="scope-card accent-green" data-index="09">
+              <h3>Base para escalar</h3>
+              <p>Arquitectura preparada para sumar nuevos reportes, fuentes, automatizaciones y reglas sin rehacer la operación desde cero.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section system-section" id="sistema">
+        <div class="wrap">
+          <p class="section-kicker">Cómo se siente en operación</p>
+          <h2>Menos pantallas sueltas. Más control desde un mismo flujo.</h2>
+          <p class="lead">ATLAB gana una vista de negocio y un asistente con más contexto: no solo contesta, también consulta, reporta y ayuda a mover acciones comerciales.</p>
+
+          <div class="system-layout">
+            <div class="sticky-note">
+              <strong>Growth OS para ATLAB</strong>
+              <p>Un sistema práctico para que las conversaciones, la pauta y los datos de clientes trabajen juntos. La promesa no es hacer ruido: es que el equipo tenga claridad y control.</p>
+            </div>
+            <div class="stage-stack">
+              <article class="stage-card">
+                <h3>1. Captura</h3>
+                <p>Leads, clientes, conversaciones y ventas entran por los canales definidos y quedan listos para consulta o reporte.</p>
+              </article>
+              <article class="stage-card">
+                <h3>2. Orden</h3>
+                <p>Google Sheets funciona como base operativa para validar, limpiar y cruzar datos sin bloquear al equipo.</p>
+              </article>
+              <article class="stage-card">
+                <h3>3. Reporte</h3>
+                <p>Los números clave se vuelven resúmenes accionables: qué pasó, qué está creciendo, qué campaña conviene revisar.</p>
+              </article>
+              <article class="stage-card">
+                <h3>4. Activación</h3>
+                <p>WhatsApp masivo y audiencias permiten contactar segmentos concretos: nuevos, interesados, inactivos, compradores o asistentes.</p>
+              </article>
+              <article class="stage-card">
+                <h3>5. Optimización</h3>
+                <p>Meta Ads y TikTok entregan señales para montar, pausar, ajustar o modificar audiencias y campañas con criterio.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section pricing-band" id="inversion">
+        <div class="wrap">
+          <p class="section-kicker">Inversión</p>
+          <h2>Propuesta económica para fase 2</h2>
+          <p class="lead">La fase incluye desarrollo, configuración, pruebas e implementación de los módulos descritos. La gestión mensual cubre operación técnica, mantenimiento, acompañamiento y aumento de consumo por tokens/conexiones.</p>
+
+          <div class="pricing-layout">
+            <article class="price-box main">
+              <span class="price-label">Pago único de desarrollo</span>
+              <strong class="price">$3.500.000 COP</strong>
+              <p>Construcción de la segunda fase: integraciones, reportes, flujos comerciales, conexión con hojas, Meta Ads, redes y lógica de audiencias.</p>
+            </article>
+            <article class="price-box">
+              <span class="price-label">Gestión mensual</span>
+              <strong class="price">$500.000 COP</strong>
+              <p>Soporte operativo, ajustes menores, monitoreo de integraciones, mantenimiento del sistema y cobertura por el aumento de tokens y uso de herramientas.</p>
+            </article>
+          </div>
+
+          <div class="included" aria-label="Incluido">
+            <span>Configuración de accesos autorizados</span>
+            <span>Validación con datos reales de ATLAB</span>
+            <span>Pruebas de reportes y acciones</span>
+            <span>Entrega documentada del flujo</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="ruta">
+        <div class="wrap">
+          <p class="section-kicker">Ruta de implementación</p>
+          <h2>Construcción por bloques para entregar valor rápido</h2>
+          <p class="lead">El orden final puede ajustarse según accesos disponibles, pero esta es la ruta recomendada para llegar a una fase 2 estable y usable.</p>
+
+          <div class="timeline">
+            <article class="time-card">
+              <span>Bloque 01</span>
+              <h3>Datos base</h3>
+              <p>Google Sheets, estructura de reportes y criterios comerciales de ATLAB.</p>
+            </article>
+            <article class="time-card">
+              <span>Bloque 02</span>
+              <h3>Meta Ads</h3>
+              <p>Conexión, lectura de métricas, audiencias y primeras acciones de gestión.</p>
+            </article>
+            <article class="time-card">
+              <span>Bloque 03</span>
+              <h3>WhatsApp y redes</h3>
+              <p>Segmentos, reportes sociales, lógica de mensajes y lineamientos de envío masivo.</p>
+            </article>
+            <article class="time-card">
+              <span>Bloque 04</span>
+              <h3>TikTok y cierre</h3>
+              <p>Integración según permisos disponibles, pruebas, documentación y salida operativa.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="closing">
+        <div class="wrap">
+          <p class="section-kicker">Resultado esperado</p>
+          <h2>Que ATLAB pueda vender, medir y activar desde una operación más inteligente</h2>
+          <p class="lead">La fase 2 no es solo agregar funciones: es darle al equipo una capa de control para convertir conversaciones, pauta y clientes en acciones comerciales concretas.</p>
+          <div style="margin-top: 28px;">
+            <a class="button primary" href="/propuesta-atlab-fase-2.pdf">Ver versión PDF</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap">Propuesta preparada por SolversAI para ATLAB. Junio 2026. Las integraciones dependen de permisos, políticas de cada plataforma y accesos autorizados por el cliente.</div>
+    </footer>
+  </div>
+
+  <script>
+    const hero = document.querySelector("#hero");
+    const canvas = document.querySelector("#heroCanvas");
+    const ctx = canvas.getContext("2d");
+    const frameCount = Number(hero.dataset.frameCount);
+    const phaseTitle = document.querySelector("#phaseTitle");
+    const phaseCopy = document.querySelector("#phaseCopy");
+    const signalA = document.querySelector("#signalA");
+    const signalB = document.querySelector("#signalB");
+    const signalC = document.querySelector("#signalC");
+    const root = document.documentElement;
+
+    const messages = [
+      {
+        title: "Cada mensaje empieza a alimentar decisiones.",
+        copy: "Reportes comerciales, ventas, clientes y conversaciones dejando de vivir dispersos para convertirse en señales accionables.",
+        a: "capturando",
+        b: "conectando",
+        c: "segmentando"
+      },
+      {
+        title: "Meta Ads deja de ser una caja negra.",
+        copy: "Campañas, audiencias, anuncios y resultados entran al flujo para saber qué activar, qué ajustar y qué pausar.",
+        a: "leyendo",
+        b: "optimizando",
+        c: "preparando"
+      },
+      {
+        title: "Google Sheets se vuelve el tablero operativo.",
+        copy: "Las hojas funcionan como fuente editable para ventas, clientes, reportes y reglas que Lya puede consultar.",
+        a: "ordenando",
+        b: "cruzando",
+        c: "listando"
+      },
+      {
+        title: "WhatsApp masivo sale por segmentos.",
+        copy: "Mensajes a bases autorizadas para reactivar, informar, vender o mover campañas con trazabilidad y control.",
+        a: "filtrando",
+        b: "sincronizando",
+        c: "activando"
+      },
+      {
+        title: "TikTok y redes entran al mapa de crecimiento.",
+        copy: "Reportes sociales e integración con TikTok para sumar señales de contenido, pauta y comportamiento digital.",
+        a: "reportando",
+        b: "ajustando",
+        c: "escalando"
+      }
+    ];
+
+    const images = Array.from({ length: frameCount }, (_, index) => {
+      const img = new Image();
+      img.src = `/frames/atlab-${String(index + 1).padStart(3, "0")}.jpg`;
+      return img;
+    });
+
+    function drawImageCover(img) {
+      const width = canvas.width;
+      const height = canvas.height;
+      const imgRatio = img.width / img.height;
+      const canvasRatio = width / height;
+      let drawWidth = width;
+      let drawHeight = height;
+      let x = 0;
+      let y = 0;
+
+      if (imgRatio > canvasRatio) {
+        drawHeight = height;
+        drawWidth = height * imgRatio;
+        x = (width - drawWidth) / 2;
+      } else {
+        drawWidth = width;
+        drawHeight = width / imgRatio;
+        y = (height - drawHeight) / 2;
+      }
+
+      ctx.clearRect(0, 0, width, height);
+      ctx.drawImage(img, x, y, drawWidth, drawHeight);
+    }
+
+    function resizeCanvas() {
+      const ratio = window.devicePixelRatio || 1;
+      canvas.width = Math.floor(window.innerWidth * ratio);
+      canvas.height = Math.floor(window.innerHeight * ratio);
+      canvas.style.width = `${window.innerWidth}px`;
+      canvas.style.height = `${window.innerHeight}px`;
+      const firstReady = images.find((img) => img.complete && img.naturalWidth);
+      if (firstReady) drawImageCover(firstReady);
+    }
+
+    function clamp(value, min, max) {
+      return Math.max(min, Math.min(max, value));
+    }
+
+    function updateHero() {
+      const rect = hero.getBoundingClientRect();
+      const scrollable = hero.offsetHeight - window.innerHeight;
+      const progress = clamp(-rect.top / scrollable, 0, 1);
+      const frameIndex = clamp(Math.round(progress * (frameCount - 1)), 0, frameCount - 1);
+      const img = images[frameIndex];
+
+      if (img.complete && img.naturalWidth) drawImageCover(img);
+
+      const msgIndex = clamp(Math.floor(progress * messages.length), 0, messages.length - 1);
+      const msg = messages[msgIndex];
+      phaseTitle.textContent = msg.title;
+      phaseCopy.textContent = msg.copy;
+      signalA.textContent = msg.a;
+      signalB.textContent = msg.b;
+      signalC.textContent = msg.c;
+
+      const exit = clamp((progress - 0.78) / 0.22, 0, 1);
+      root.style.setProperty("--scroll-progress", `${Math.round(progress * 100)}%`);
+      root.style.setProperty("--hero-scale", String(1 + exit * 0.13));
+      root.style.setProperty("--impact-opacity", String(exit));
+      root.style.setProperty("--impact-scale", String(0.88 + exit * 0.12));
+      root.style.setProperty("--panel-shift", `${exit * -16}px`);
+    }
+
+    images[0].addEventListener("load", () => {
+      resizeCanvas();
+      updateHero();
+    }, { once: true });
+
+    window.addEventListener("resize", () => {
+      resizeCanvas();
+      updateHero();
+    });
+    window.addEventListener("scroll", updateHero, { passive: true });
+
+    const stageCards = document.querySelectorAll(".stage-card");
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        entry.target.classList.toggle("is-active", entry.isIntersecting);
+      });
+    }, { threshold: 0.68 });
+
+    stageCards.forEach((card) => observer.observe(card));
+
+    resizeCanvas();
+    updateHero();
+  </script>
+</body>
+</html>
