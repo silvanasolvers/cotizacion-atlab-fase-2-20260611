@@ -203,6 +203,9 @@
       align-items: end;
       padding-top: 96px;
       padding-bottom: 56px;
+      opacity: var(--hero-content-opacity, 1);
+      transform: translateY(var(--hero-content-shift, 0));
+      transition: opacity 90ms linear, transform 90ms linear;
     }
 
     .eyebrow {
@@ -1172,8 +1175,11 @@
       signalC.textContent = msg.c;
 
       const exit = clamp((progress - 0.78) / 0.22, 0, 1);
+      const contentExit = clamp((progress - 0.68) / 0.14, 0, 1);
       root.style.setProperty("--scroll-progress", `${Math.round(progress * 100)}%`);
       root.style.setProperty("--hero-scale", String(1 + exit * 0.13));
+      root.style.setProperty("--hero-content-opacity", String(1 - contentExit));
+      root.style.setProperty("--hero-content-shift", `${contentExit * -24}px`);
       root.style.setProperty("--impact-opacity", String(exit));
       root.style.setProperty("--impact-scale", String(0.88 + exit * 0.12));
       root.style.setProperty("--panel-shift", `${exit * -16}px`);
